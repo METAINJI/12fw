@@ -128,14 +128,13 @@ button {
     background: #fff;
     color: #111;
 
-    font-weight: 600;
+    font-weight: 500;
 
     cursor: pointer;
 }
 
 button:hover {
-    background: #111;
-    color: #fff;
+    background: #f2f2f2;
 }
 
 button:disabled {
@@ -151,8 +150,7 @@ button:disabled {
 }
 
 .primary-button:hover {
-    background: #fff;
-    color: #111;
+    background: #333;
 }
 
 .delete-button {
@@ -162,8 +160,7 @@ button:disabled {
 }
 
 .delete-button:hover {
-    background: #b00020;
-    color: #fff;
+    background: #fff0f0;
 }
 
 .button-group {
@@ -193,8 +190,7 @@ button:disabled {
 }
 
 .button-group button:hover {
-    background: #111;
-    color: #fff;
+    background: #f2f2f2;
 }
 
 .button-group .primary-button {
@@ -274,8 +270,7 @@ button:disabled {
 }
 
 .extend-button:hover {
-    background: #8a6400;
-    color: #fff;
+    background: #fff8e6;
 }
 
 .app-header-actions .primary-button {
@@ -299,13 +294,13 @@ button:disabled {
 
 .calendar-controls {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     justify-content: space-between;
     flex-wrap: wrap;
 
-    gap: 12px;
+    gap: 0;
 
-    padding: 16px 24px;
+    padding: 0;
 }
 
 .calendar-nav {
@@ -374,19 +369,19 @@ button:disabled {
 
 .calendar-controls .button-group button,
 .calendar-today-button {
-    padding: 10px 18px;
+    padding: 14px 20px;
 
     border: none;
-    border-left: 1px solid #111;
+    border-left: 1px solid #ccc;
 
     font-size: 15px;
-    font-weight: 700;
 }
 
 .calendar-controls .calendar-arrow-group button {
     min-width: 44px;
 
-    font-size: 22px;
+    font-size: 16px;
+    line-height: 1;
 }
 
 .calendar-controls .calendar-arrow-group button:first-child {
@@ -397,9 +392,9 @@ button:disabled {
     display: flex;
     align-items: center;
 
-    padding: 0 18px;
+    padding: 0 20px;
 
-    border-left: 1px solid #111;
+    border-left: 1px solid #ccc;
 }
 
 .calendar-grid {
@@ -1043,8 +1038,8 @@ button:disabled {
 }
 
 .footer-button:hover {
-    background: #fff;
-    color: #000;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
 }
 
 .footer-button-danger {
@@ -1054,8 +1049,8 @@ button:disabled {
 }
 
 .footer-button-danger:hover {
-    background: #ff8a8a;
-    color: #000;
+    background: rgba(255, 60, 60, 0.15);
+    color: #ffb3b3;
 }
 
 @media (max-width: 700px) {
@@ -1087,8 +1082,14 @@ button:disabled {
         padding: 12px;
     }
 
-    .calendar-controls {
-        padding: 12px;
+    .calendar-controls .calendar-view-toggle {
+        width: 100%;
+
+        border-top: 1px solid #ccc;
+    }
+
+    .calendar-view-toggle button {
+        flex: 1;
     }
 
     .calendar-title {
@@ -1099,7 +1100,7 @@ button:disabled {
 
     .calendar-controls .button-group button,
     .calendar-today-button {
-        padding: 8px 12px;
+        padding: 12px;
     }
 
     .list-day-heading,
