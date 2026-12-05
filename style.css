@@ -122,17 +122,20 @@ input:disabled {
 button {
     padding: 9px 14px;
 
-    border: 1px solid transparent;
-    border-radius: 2px;
+    border: 2px solid #111;
+    border-radius: 0;
 
-    background: transparent;
-    color: #222;
+    background: #fff;
+    color: #111;
+
+    font-weight: 600;
 
     cursor: pointer;
 }
 
 button:hover {
-    background: #f2f2f2;
+    background: #111;
+    color: #fff;
 }
 
 button:disabled {
@@ -141,33 +144,33 @@ button:disabled {
 }
 
 .primary-button {
-    border-color: #333;
+    border-color: #111;
 
-    background: #333;
+    background: #111;
     color: #fff;
 }
 
 .primary-button:hover {
-    background: #222;
+    background: #fff;
+    color: #111;
 }
 
 .delete-button {
+    border-color: #b00020;
+
     color: #b00020;
 }
 
 .delete-button:hover {
-    background: #fff0f0;
-}
-
-.cancel-button {
-    color: #555;
+    background: #b00020;
+    color: #fff;
 }
 
 .button-group {
     display: inline-flex;
 
-    border: 1px solid #999;
-    border-radius: 2px;
+    border: 2px solid #111;
+    border-radius: 0;
 
     overflow: hidden;
 }
@@ -186,11 +189,12 @@ button:disabled {
 .button-group button + button,
 .button-group form + button,
 .button-group button + form button {
-    border-left: 1px solid #999;
+    border-left: 2px solid #111;
 }
 
 .button-group button:hover {
-    background: #f2f2f2;
+    background: #111;
+    color: #fff;
 }
 
 .button-group .primary-button {
@@ -264,11 +268,14 @@ button:disabled {
 }
 
 .extend-button {
+    border-color: #8a6400;
+
     color: #8a6400;
 }
 
 .extend-button:hover {
-    background: #fff8e6;
+    background: #8a6400;
+    color: #fff;
 }
 
 .app-header-actions .primary-button {
@@ -319,10 +326,6 @@ button:disabled {
     line-height: 1;
 }
 
-.calendar-today-button {
-    font-weight: 500;
-}
-
 .calendar-title {
     margin: 0;
 
@@ -350,13 +353,13 @@ button:disabled {
 
 .view-toggle-button.active,
 .vacation-type-button.active {
-    background: #333;
+    background: #111;
     color: #fff;
 }
 
 .view-toggle-button.active:hover,
 .vacation-type-button.active:hover {
-    background: #222;
+    background: #333;
 }
 
 .calendar-grid {
@@ -560,18 +563,10 @@ button:disabled {
 }
 
 .close-button {
-    padding: 2px 8px;
-
-    border: none;
+    padding: 2px 10px;
 
     font-size: 24px;
     line-height: 1;
-
-    background: transparent;
-}
-
-.close-button:hover {
-    background: #f2f2f2;
 }
 
 #vacationForm {
@@ -997,10 +992,9 @@ button:disabled {
 }
 
 .footer-button {
-    padding: 7px 12px;
+    padding: 6px 12px;
 
-    border: none;
-    border-radius: 0;
+    border: 2px solid #ccc;
 
     background: transparent;
     color: #ccc;
@@ -1009,17 +1003,19 @@ button:disabled {
 }
 
 .footer-button:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
+    background: #fff;
+    color: #000;
 }
 
 .footer-button-danger {
+    border-color: #ff8a8a;
+
     color: #ff8a8a;
 }
 
 .footer-button-danger:hover {
-    background: rgba(255, 60, 60, 0.15);
-    color: #ffb3b3;
+    background: #ff8a8a;
+    color: #000;
 }
 
 @media (max-width: 700px) {
