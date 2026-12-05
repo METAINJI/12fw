@@ -122,10 +122,10 @@ input:disabled {
 button {
     padding: 9px 14px;
 
-    border: 1px solid #999;
+    border: 1px solid transparent;
     border-radius: 2px;
 
-    background: #fff;
+    background: transparent;
     color: #222;
 
     cursor: pointer;
@@ -152,8 +152,6 @@ button:disabled {
 }
 
 .delete-button {
-    border-color: #b00020;
-
     color: #b00020;
 }
 
@@ -162,7 +160,7 @@ button:disabled {
 }
 
 .cancel-button {
-    background: #fff;
+    color: #555;
 }
 
 .button-group {
@@ -266,8 +264,6 @@ button:disabled {
 }
 
 .extend-button {
-    border-color: #b8860b;
-
     color: #8a6400;
 }
 
@@ -324,9 +320,7 @@ button:disabled {
 }
 
 .calendar-today-button {
-    background: #fff;
-
-    border-radius: 0;
+    font-weight: 500;
 }
 
 .calendar-title {
@@ -750,6 +744,12 @@ button:disabled {
 
 .modal-buttons-right {
     display: flex;
+
+    gap: 8px;
+}
+
+#editButton {
+    margin-left: auto;
 }
 
 .error-message {
