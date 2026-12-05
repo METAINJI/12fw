@@ -265,6 +265,9 @@ function initApp() {
     const formError =
         document.getElementById("formError");
 
+    const forceSave =
+        document.getElementById("forceSave");
+
 
     const detailPerson =
         document.getElementById("detailPerson");
@@ -1072,6 +1075,8 @@ function initApp() {
 
         indefinite.checked = false;
 
+        forceSave.checked = false;
+
         applyIndefiniteState(false);
 
         formError.classList.add("hidden");
@@ -1110,6 +1115,8 @@ function initApp() {
         applyIndefiniteState(
             indefinite.checked
         );
+
+        forceSave.checked = false;
 
         startDate.value =
             vacation.start_date || "";
@@ -2125,7 +2132,7 @@ function initApp() {
                         ) / (1000 * 60 * 60 * 24)
                     ) + 1;
 
-                if (dayCount > 14) {
+                if (!forceSave.checked && dayCount > 14) {
 
                     formError.textContent =
                         "휴가 기간은 14일을 넘을 수 없습니다.";
@@ -2139,7 +2146,8 @@ function initApp() {
                 }
 
                 if (
-                    vacationType === "regular"
+                    !forceSave.checked
+                    && vacationType === "regular"
                     && startDate.value.slice(0, 7)
                         !== endDate.value.slice(0, 7)
                 ) {
@@ -2216,7 +2224,8 @@ function initApp() {
                 start_date: startDate.value,
                 end_date: endDate.value,
                 note: note.value,
-                color: colorValue
+                color: colorValue,
+                force: forceSave.checked
             };
 
             const jsonHeaders =
