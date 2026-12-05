@@ -728,6 +728,14 @@ button:disabled {
     accent-color: #333;
 }
 
+#vacationForm label.force-checkbox-label {
+    color: #b00020;
+}
+
+.force-checkbox-label input[type="checkbox"] {
+    accent-color: #b00020;
+}
+
 .date-picker-input {
     cursor: pointer;
 }
@@ -1071,4 +1079,3 @@ button:disabled {
     }
 
 }
-
