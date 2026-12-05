@@ -208,16 +208,20 @@ button:disabled {
     z-index: 100;
 
     display: flex;
-    align-items: center;
+    align-items: stretch;
     justify-content: space-between;
     flex-wrap: wrap;
 
-    gap: 16px;
+    gap: 0;
 
-    padding: 18px 24px;
+    padding: 0 0 0 24px;
 
     background: #fff;
     border-bottom: 1px solid #ccc;
+}
+
+.app-header-titles {
+    padding: 18px 0;
 }
 
 .app-header-titles h1 {
@@ -236,12 +240,16 @@ button:disabled {
 
 .app-header-status {
     display: flex;
-    align-items: center;
+    align-items: stretch;
 
     gap: 14px;
+
+    margin-left: auto;
 }
 
 .live-clock {
+    align-self: center;
+
     font-size: 14px;
     font-weight: 600;
     color: #333;
@@ -251,12 +259,14 @@ button:disabled {
 
 .session-status {
     display: flex;
-    align-items: center;
+    align-items: stretch;
 
-    gap: 8px;
+    gap: 14px;
 }
 
 .session-info {
+    align-self: center;
+
     font-size: 13px;
     color: #666;
 
@@ -264,13 +274,22 @@ button:disabled {
 }
 
 .extend-button {
-    border-color: #8a6400;
+    padding: 0 20px;
+
+    white-space: nowrap;
+
+    border: none;
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
 
     color: #8a6400;
 }
 
-.extend-button:hover {
-    background: #fff8e6;
+.app-header-actions {
+    display: flex;
+    align-items: center;
+
+    padding: 0 24px;
 }
 
 .app-header-actions .primary-button {
@@ -1001,35 +1020,40 @@ button:disabled {
 .site-footer {
     width: 100%;
 
-    padding: 14px 24px;
+    padding: 0 0 0 24px;
 
     background: #000;
     color: #ccc;
 
     display: flex;
-    align-items: center;
+    align-items: stretch;
     justify-content: space-between;
     flex-wrap: wrap;
 
-    gap: 12px;
+    gap: 0;
 }
 
 .footer-note {
+    align-self: center;
+
+    padding: 14px 0;
+
     font-size: 12px;
     color: #888;
 }
 
 .footer-actions {
     display: flex;
-    align-items: center;
+    align-items: stretch;
 
-    gap: 4px;
+    gap: 0;
 }
 
 .footer-button {
-    padding: 6px 12px;
+    padding: 0 20px;
 
-    border: 1px solid #ccc;
+    border: none;
+    border-left: 1px solid #333;
 
     background: transparent;
     color: #ccc;
@@ -1043,8 +1067,6 @@ button:disabled {
 }
 
 .footer-button-danger {
-    border-color: #ff8a8a;
-
     color: #ff8a8a;
 }
 
@@ -1056,18 +1078,48 @@ button:disabled {
 @media (max-width: 700px) {
 
     .app-header {
-        align-items: flex-start;
         flex-direction: column;
+
+        padding: 0;
+    }
+
+    .app-header-titles {
+        padding: 16px 16px 12px;
     }
 
     .app-header-status {
         width: 100%;
+        min-height: 44px;
+
+        justify-content: space-between;
+
+        flex-wrap: wrap;
+
+        padding-left: 16px;
+
+        border-top: 1px solid #ccc;
+    }
+
+    .live-clock {
+        padding: 12px 0;
+    }
+
+    .session-status {
+        flex: 1;
 
         justify-content: space-between;
     }
 
+    .extend-button {
+        padding: 12px 16px;
+    }
+
     .app-header-actions {
         width: 100%;
+
+        padding: 12px 16px;
+
+        border-top: 1px solid #ccc;
     }
 
     .app-header-actions button {
@@ -1119,7 +1171,30 @@ button:disabled {
 
     .site-footer {
         justify-content: center;
+
+        padding: 0;
+
         text-align: center;
+    }
+
+    .footer-note {
+        padding: 14px 16px;
+    }
+
+    .footer-actions {
+        width: 100%;
+
+        border-top: 1px solid #333;
+    }
+
+    .footer-button {
+        flex: 1;
+
+        padding: 14px 12px;
+    }
+
+    .footer-button:first-child {
+        border-left: none;
     }
 
 }
