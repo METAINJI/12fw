@@ -206,6 +206,18 @@ function initApp() {
     const editButton =
         document.getElementById("editButton");
 
+    const expireSection =
+        document.getElementById("expireSection");
+
+    const expireDate =
+        document.getElementById("expireDate");
+
+    const expireButton =
+        document.getElementById("expireButton");
+
+    const detailError =
+        document.getElementById("detailError");
+
 
 
     const vacationId =
@@ -641,6 +653,14 @@ function initApp() {
     );
 
 
+    expireDate.addEventListener(
+        "click",
+        function () {
+            openDatePicker(expireDate);
+        }
+    );
+
+
     function formatDate(dateString) {
 
         const date =
@@ -731,10 +751,37 @@ function initApp() {
                 )
                 : formatDate(vacation.start_date)
                     + " ~ "
-                    + formatDate(vacation.end_date);
+                    + formatDate(vacation.end_date)
+                    + (
+                        vacation.vacation_type === "expired"
+                            ? " (무기한 종료)"
+                            : ""
+                    );
 
         detailNote.textContent =
             vacation.note || "없음";
+
+        expireSection.classList.toggle(
+            "hidden",
+            !vacation.indefinite
+        );
+
+        detailError.classList.add("hidden");
+
+        if (vacation.indefinite) {
+
+            const today =
+                toLocalDateString(new Date());
+
+            expireDate.min =
+                vacation.start_date || "";
+
+            expireDate.value =
+                vacation.start_date > today
+                    ? vacation.start_date
+                    : today;
+
+        }
 
         detailModal.classList.remove(
             "hidden"
@@ -2384,6 +2431,90 @@ function initApp() {
                 formError.classList.remove(
                     "hidden"
                 );
+
+            }
+
+        }
+    );
+
+    expireButton.addEventListener(
+        "click",
+        async function () {
+
+            if (!selectedVacation || !selectedVacation.indefinite) {
+                return;
+            }
+
+            if (!expireDate.value) {
+
+                detailError.textContent =
+                    "종료일을 선택해주세요.";
+
+                detailError.classList.remove("hidden");
+
+                return;
+
+            }
+
+            const confirmed =
+                confirm(
+                    selectedVacation.person
+                    + "의 무기한 휴가를 "
+                    + formatDate(expireDate.value)
+                    + "에 종료 처리하시겠습니까?\n지난 휴가 기록으로 남습니다."
+                );
+
+            if (!confirmed) {
+                return;
+            }
+
+            expireButton.disabled = true;
+
+            try {
+
+                const response =
+                    await apiFetch(
+                        `/api/vacations/${selectedVacation.id}/expire`,
+                        {
+                            method: "POST",
+                            headers: Object.assign(
+                                { "Content-Type": "application/json" },
+                                authHeaders()
+                            ),
+                            body: JSON.stringify({
+                                end_date: expireDate.value
+                            })
+                        }
+                    );
+
+                const result =
+                    await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        result.detail ||
+                        "종료 처리에 실패했습니다."
+                    );
+
+                }
+
+                closeDetailModal();
+
+                loadVacations();
+
+            }
+            catch (error) {
+
+                detailError.textContent =
+                    error.message;
+
+                detailError.classList.remove("hidden");
+
+            }
+            finally {
+
+                expireButton.disabled = false;
 
             }
 
