@@ -286,11 +286,13 @@ button:disabled {
     display: flex;
     align-items: stretch;
 
-    gap: 14px;
+    gap: 0;
 }
 
 .session-info {
     align-self: center;
+
+    padding-right: 20px;
 
     font-variant-numeric: tabular-nums;
 
