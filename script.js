@@ -1861,6 +1861,21 @@ function initApp() {
     let sessionExpiresAt = null;
 
 
+    function parseExpiresAt(data) {
+
+        if (typeof data.remaining_seconds === "number") {
+
+            return new Date(
+                Date.now() + data.remaining_seconds * 1000
+            );
+
+        }
+
+        return new Date(data.expires_at);
+
+    }
+
+
     function formatRemaining(ms) {
 
         const totalSeconds =
@@ -1878,7 +1893,11 @@ function initApp() {
         const seconds =
             totalSeconds % 60;
 
-        return `접속 만료까지 ${hours}시간 ${minutes}분 ${seconds}초 남음`;
+        const pad = function (n) {
+            return String(n).padStart(2, "0");
+        };
+
+        return `접속 만료까지 ${pad(hours)}시간 ${pad(minutes)}분 ${pad(seconds)}초 남음`;
 
     }
 
@@ -1941,8 +1960,7 @@ function initApp() {
             const data =
                 await response.json();
 
-            sessionExpiresAt =
-                new Date(data.expires_at);
+            sessionExpiresAt = parseExpiresAt(data);
 
             updateSessionUI();
 
@@ -1985,8 +2003,7 @@ function initApp() {
 
                 }
 
-                sessionExpiresAt =
-                    new Date(data.expires_at);
+                sessionExpiresAt = parseExpiresAt(data);
 
                 saveToken(data.token, data.expires_at);
 
