@@ -129,7 +129,7 @@ document.addEventListener("DOMContentLoaded", function () {
         logoutButton.addEventListener("click", function () {
 
             clearToken();
-            showLogin();
+            window.location.reload();
 
         });
 
